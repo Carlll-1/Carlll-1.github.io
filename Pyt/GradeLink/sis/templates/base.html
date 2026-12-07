@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+        .header { background: #7b1e1e; color: white; padding: 15px 30px; }
+        .header a { color: white; margin-right: 15px; }
+        .container { padding: 20px 30px; }
+        table { border-collapse: collapse; width: 100%; background: white; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #fde8e8; }
+        .btn { background: #7b1e1e; color: white; border: none; padding: 8px 16px; cursor: pointer; }
+        input { padding: 7px; }
+        .error { color: red; }
+        .card { background: white; padding: 15px; border: 1px solid #ccc; margin-bottom: 20px; }
+        select { padding: 7px; }
+        .msg { background: #fefcbf; border: 1px solid #d69e2e; padding: 10px; margin-bottom: 15px; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2>Student Information System</h2>
+        <a href="/portal">Student Portal</a>
+        <a href="/admin/students">Students</a>
+        <a href="/admin/logs">Integration Logs</a>
+    </div>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% for m in messages %}
+                <div class="msg">{{ m }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

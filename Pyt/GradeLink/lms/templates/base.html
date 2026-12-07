@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>LMS Gradebook</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; background: #f4f4f4; }
+        .header { background: #1e3a5f; color: white; padding: 15px 30px; }
+        .header a { color: white; text-decoration: none; }
+        .nav a { margin-right: 15px; text-decoration: underline; }
+        input, select { padding: 7px; }
+        .form { background: white; padding: 15px; border: 1px solid #ccc; margin-bottom: 20px; }
+        .container { padding: 20px 30px; }
+        table { border-collapse: collapse; width: 100%; background: white; margin-bottom: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #e2e8f0; }
+        .btn { background: #1e3a5f; color: white; border: none; padding: 8px 16px; cursor: pointer; }
+        .btn-green { background: #2f855a; }
+        .msg { background: #fefcbf; border: 1px solid #d69e2e; padding: 10px; margin-bottom: 15px; }
+        .RELEASED { color: green; font-weight: bold; }
+        .REJECTED { color: red; font-weight: bold; }
+        .PENDING { color: orange; font-weight: bold; }
+        .DRAFT { color: gray; }
+        .SENT { color: green; font-weight: bold; }
+        .FAILED { color: red; font-weight: bold; }
+        .CANCELLED, .SUPERSEDED { color: gray; }
+        .online { color: green; font-weight: bold; }
+        .offline { color: red; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h2><a href="/">LMS Gradebook</a></h2>
+        <small>Faculty Module</small>
+        <div class="nav" style="margin-top:8px">
+            <a href="/">Courses</a>
+            <a href="/subjects">Subjects</a>
+            <a href="/faculty">Faculty</a>
+        </div>
+    </div>
+    <div class="container">
+        {% with messages = get_flashed_messages() %}
+            {% for m in messages %}
+                <div class="msg">{{ m }}</div>
+            {% endfor %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

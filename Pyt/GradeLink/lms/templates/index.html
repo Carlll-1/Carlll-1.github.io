@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<p>SIS connection:
+    {% if sis_up %}<span class="online">ONLINE</span>
+    {% else %}<span class="offline">OFFLINE</span> - submitted batches will be saved as PENDING{% endif %}
+</p>
+<h3>My Courses</h3>
+<table>
+    <tr><th>Code</th><th>Title</th><th>Faculty</th><th></th></tr>
+    {% for c in courses %}
+    <tr>
+        <td>{{ c.code }}</td>
+        <td>{{ c.title }}</td>
+        <td>{{ c.faculty }}</td>
+        <td><a href="/course/{{ c.code }}">Open Gradebook</a></td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Submission Batches</h3>
+<table>
+    <tr><th>Batch Ref</th><th>Course</th><th>Term</th><th>Status</th><th>Attempts</th><th>Created</th><th>Last Error</th><th></th></tr>
+    {% for b in batches %}
+    <tr>
+        <td>{{ b.batch_ref }}</td>
+        <td>{{ b.course_code }}</td>
+        <td>{{ b.term }}</td>
+        <td class="{{ b.status }}">{{ b.status }}</td>
+        <td>{{ b.attempts }}</td>
+        <td>{{ b.created_at }}</td>
+        <td>{{ b.last_error or '' }}</td>
+        <td>
+            {% if b.status == 'PENDING' %}
+            <form method="post" action="/batches/{{ b.batch_ref }}/resend">
+                <button class="btn" type="submit">Resend</button>
+            </form>
+            {% endif %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No batches yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

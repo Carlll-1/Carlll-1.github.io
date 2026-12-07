@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Student Portal - View Grades</h3>
+<form method="post">
+    <input type="text" name="student_no" placeholder="Student No. (e.g. 2023-00001)" required>
+    <button class="btn" type="submit">View Grades</button>
+</form>
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+{% if student %}
+<div class="card" style="margin-top:20px">
+    <b>{{ student.name }}</b><br>
+    {{ student.student_no }} | {{ student.program }} | {{ student.status }}
+</div>
+<table>
+    <tr><th>Term</th><th>Course</th><th>Grade</th><th>Date Released</th></tr>
+    {% for gr in grades %}
+    <tr>
+        <td>{{ gr.term }}</td>
+        <td>{{ gr.course_code }}</td>
+        <td>{{ gr.grade }}</td>
+        <td>{{ gr.released_at }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="4">No released grades yet.</td></tr>
+    {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

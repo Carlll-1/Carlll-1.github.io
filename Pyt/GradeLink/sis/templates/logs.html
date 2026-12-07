@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Integration Logs (Received Grade Batches)</h3>
+<table>
+    <tr><th>Batch Ref</th><th>Course</th><th>Term</th><th>Faculty</th><th>Received</th><th>Accepted</th><th>Rejected</th><th>Rejection Details</th></tr>
+    {% for b in batches %}
+    <tr>
+        <td>{{ b.batch_ref }}</td>
+        <td>{{ b.course_code }}</td>
+        <td>{{ b.term }}</td>
+        <td>{{ b.faculty }}</td>
+        <td>{{ b.received_at }}</td>
+        <td>{{ b.accepted }}</td>
+        <td>{{ b.rejected }}</td>
+        <td>
+            {% for r in b.rejected_list %}
+            {{ r.student_no or '(unknown)' }}: {{ r.reason }}<br>
+            {% endfor %}
+        </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="8">No batches received yet.</td></tr>
+    {% endfor %}
+</table>
+{% endblock %}

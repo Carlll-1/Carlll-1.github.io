@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>Faculty</h3>
+<table>
+    <tr><th>Name</th><th>Subjects Handled</th></tr>
+    {% for f in faculty %}
+    <tr>
+        <td>{{ f.name }}</td>
+        <td>{{ f.courses }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="2">No faculty yet.</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Add Faculty</h3>
+<form class="form" method="post">
+    <input type="text" name="name" placeholder="Name (e.g. Prof. Santos)" maxlength="255" required>
+    <button class="btn" type="submit">Add Faculty</button>
+</form>
+{% endblock %}

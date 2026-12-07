@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.12.6, pytest-9.2.0, pluggy-1.7.0 -- /Library/Frameworks/Python.framework/Versions/3.12/bin/python3
+rootdir: GradeLink
+collecting ... collected 22 items
+
+tests/test_integration.py::test_tc01_sis_health PASSED                   [  4%]
+tests/test_integration.py::test_tc02_missing_api_key PASSED              [  9%]
+tests/test_integration.py::test_tc03_wrong_api_key PASSED                [ 13%]
+tests/test_integration.py::test_tc04_missing_fields PASSED               [ 18%]
+tests/test_integration.py::test_tc05_invalid_grade_value PASSED          [ 22%]
+tests/test_integration.py::test_tc06_student_not_enrolled PASSED         [ 27%]
+tests/test_integration.py::test_tc07_dropped_student PASSED              [ 31%]
+tests/test_integration.py::test_tc08_duplicate_batch PASSED              [ 36%]
+tests/test_integration.py::test_tc09_end_to_end_release PASSED           [ 40%]
+tests/test_integration.py::test_tc10_rejected_shows_in_lms PASSED        [ 45%]
+tests/test_integration.py::test_tc11_student_not_in_sis PASSED           [ 50%]
+tests/test_integration.py::test_tc12_portal_shows_grades PASSED          [ 54%]
+tests/test_integration.py::test_tc13_released_grade_locked PASSED        [ 59%]
+tests/test_integration.py::test_tc14_sis_down_then_resend PASSED         [ 63%]
+tests/test_integration.py::test_tc15_invalid_payload_shapes PASSED       [ 68%]
+tests/test_integration.py::test_tc16_unknown_student_api PASSED          [ 72%]
+tests/test_integration.py::test_tc17_blank_grade_is_not_draft PASSED     [ 77%]
+tests/test_integration.py::test_tc18_new_submit_replaces_pending_batch PASSED [ 81%]
+tests/test_integration.py::test_tc19_logs_and_home_pages PASSED          [ 86%]
+tests/test_integration.py::test_tc20_add_faculty_and_subject PASSED      [ 90%]
+tests/test_integration.py::test_tc21_add_student_end_to_end PASSED       [ 95%]
+tests/test_integration.py::test_tc22_import_class_list_from_sis PASSED   [100%]
+
+============================== 22 passed in 4.26s ==============================

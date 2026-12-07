@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h3>{{ course.code }} - {{ course.title }}</h3>
+<p>Faculty: {{ course.faculty }} | Term: {{ term }}</p>
+
+<form method="post">
+<table>
+    <tr><th>Student No.</th><th>Name</th><th>Grade</th><th>Status</th><th>Remarks</th></tr>
+    {% for r in rows %}
+    <tr>
+        <td>{{ r.student_no }}</td>
+        <td>{{ r.name }}</td>
+        <td>
+            {% if r.status == 'RELEASED' %}
+                {{ r.grade }}
+            {% else %}
+            <select name="grade_{{ r.student_no }}">
+                {% for o in options %}
+                <option value="{{ o }}" {% if o == r.grade %}selected{% endif %}>{{ o if o else '--' }}</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+        </td>
+        <td class="{{ r.status }}">{{ r.status or 'NO GRADE' }}</td>
+        <td>{{ r.remarks or '' }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<button class="btn" type="submit">Save Draft</button>
+</form>
+<br>
+<form method="post" action="/course/{{ course.code }}/submit">
+    <button class="btn btn-green" type="submit">Submit Grades to SIS</button>
+</form>
+<br>
+<h3>Add Student to Class</h3>
+<form method="post" action="/course/{{ course.code }}/sync">
+    <button class="btn btn-green" type="submit">Import Enrolled Students from SIS</button>
+</form>
+<p>or add one manually:</p>
+<form class="form" method="post" action="/course/{{ course.code }}/students">
+    <input type="text" name="student_no" placeholder="Student No. (e.g. 2023-00006)" pattern="\d{4}-\d{5}" required>
+    <input type="text" name="name" placeholder="Full name" maxlength="255" required>
+    <button class="btn" type="submit">Add Student</button>
+</form>
+<a href="/">Back</a>
+{% endblock %}
